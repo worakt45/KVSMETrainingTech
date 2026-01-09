@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อเสนอโครงการฝึกอบรม BOI Stem Plus - หจก. กุลรวี</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Thai -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons (No SVG tags used directly) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            background-color: #fdfbf7; /* Warm neutral background */
+            color: #1f2937;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Chart Container Styling - Mandatory Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base height */
+            max-height: 400px; /* Constraint */
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Interactive Element Styling */
+        .tab-active {
+            border-bottom: 3px solid #ea580c; /* Orange accent */
+            color: #ea580c;
+            font-weight: 700;
+        }
+        
+        .tab-inactive {
+            border-bottom: 3px solid transparent;
+            color: #6b7280;
+        }
+        
+        .tab-inactive:hover {
+            color: #374151;
+            border-bottom: 3px solid #d1d5db;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-orange-600 text-white p-2 rounded-lg">
+                        <i class="fas fa-cubes fa-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg text-slate-900 leading-tight">SME Training Tech</h1>
+                        <p class="text-xs text-slate-500">เสนอโดย หจก. กุลรวี</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#overview" class="text-slate-600 hover:text-orange-600 transition">ภาพรวมโครงการ</a>
+                    <a href="#courses" class="text-slate-600 hover:text-orange-600 transition">หลักสูตร</a>
+                    <a href="#lecturers" class="text-slate-600 hover:text-orange-600 transition">เครือข่ายวิชาการ</a>
+                    <a href="#budget" class="text-slate-600 hover:text-orange-600 transition">งบประมาณ & ผลลัพธ์</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="overview" class="bg-white border-b border-stone-100 pb-12 pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-700 text-sm font-semibold mb-4">BOI Stem Plus Proposal</span>
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+                ยกระดับทักษะแรงงานสู่อนาคต<br>ด้วยระบบอัตโนมัติและนวัตกรรมดิจิทัล
+            </h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">
+                โครงการฝึกอบรมเพื่อพัฒนาศักยภาพบุคลากรและนักศึกษา 1,000 คน รองรับ Industry 4.0 
+                ผ่านการเรียนรู้แบบ Hybrid Learning ที่เน้นผลลัพธ์จริงและการวัดผลที่เป็นรูปธรรม
+            </p>
+            
+            <!-- Key Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-stone-100 flex items-center gap-4 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                        <i class="fas fa-users fa-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm text-slate-500 font-medium">เป้าหมายผู้เข้าอบรม</p>
+                        <p class="text-2xl font-bold text-slate-800">1,000 <span class="text-sm font-normal text-slate-400">คน/หลักสูตร</span></p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-stone-100 flex items-center gap-4 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+                        <i class="fas fa-chart-line fa-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm text-slate-500 font-medium">ลดความสูญเสีย (Defect)</p>
+                        <p class="text-2xl font-bold text-slate-800">-15% <span class="text-sm font-normal text-slate-400">เป้าหมาย</span></p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-stone-100 flex items-center gap-4 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-orange-600">
+                        <i class="fas fa-wallet fa-xl"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm text-slate-500 font-medium">สิทธิประโยชน์ BOI</p>
+                        <p class="text-2xl font-bold text-slate-800">250% <span class="text-sm font-normal text-slate-400">ลดหย่อนภาษี</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area: Course Explorer -->
+    <main id="courses" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- Section Intro -->
+        <div class="mb-10">
+            <h2 class="text-2xl font-bold text-slate-900 mb-2 border-l-4 border-orange-500 pl-4">รายละเอียดหลักสูตร (Curriculum Explorer)</h2>
+            <p class="text-slate-600 pl-5 max-w-3xl">
+                ส่วนนี้แสดงรายละเอียดเชิงลึกของ 2 หลักสูตรหลัก ท่านสามารถคลิกเพื่อสลับดูข้อมูลโครงสร้างหลักสูตร รูปแบบการเรียน และวัตถุประสงค์เชิงกลยุทธ์ของแต่ละหลักสูตรได้ ข้อมูลเหล่านี้ออกแบบมาเพื่อแสดงความพร้อมและความเข้มข้นของเนื้อหาในการยื่นขอรับรอง
+            </p>
+        </div>
+
+        <!-- Course Toggle Tabs -->
+        <div class="flex border-b border-stone-200 mb-8 overflow-x-auto">
+            <button onclick="switchCourse('automation')" id="tab-automation" class="tab-active px-6 py-4 text-lg font-medium whitespace-nowrap focus:outline-none transition-colors duration-200">
+                <i class="fas fa-robot mr-2"></i> หลักสูตร 1: Automation & Robotics
+            </button>
+            <button onclick="switchCourse('innovation')" id="tab-innovation" class="tab-inactive px-6 py-4 text-lg font-medium whitespace-nowrap focus:outline-none transition-colors duration-200">
+                <i class="fas fa-lightbulb mr-2"></i> หลักสูตร 2: Innovation & Data
+            </button>
+        </div>
+
+        <!-- Dynamic Content Container -->
+        <div id="course-content" class="fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Left Column: Strategy & Charts (4 cols) -->
+                <div class="lg:col-span-4 space-y-8">
+                    
+                    <!-- Course Objective Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                        <h3 class="font-bold text-lg text-slate-800 mb-4 flex items-center">
+                            <i class="fas fa-bullseye text-orange-500 mr-2"></i> วัตถุประสงค์หลัก
+                        </h3>
+                        <ul id="objective-list" class="space-y-3 text-sm text-slate-600">
+                            <!-- JS will populate -->
+                        </ul>
+                    </div>
+
+                    <!-- Target Audience Chart -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                        <h3 class="font-bold text-lg text-slate-800 mb-4 flex items-center">
+                            <i class="fas fa-users-cog text-blue-500 mr-2"></i> กลุ่มเป้าหมาย (1,000 คน)
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">สัดส่วนผู้เข้าอบรมระหว่างบุคลากรภาคอุตสาหกรรมและนักศึกษา</p>
+                        <div class="chart-container">
+                            <canvas id="targetChart"></canvas>
+                        </div>
+                    </div>
+
+                     <!-- Learning Format Chart -->
+                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                        <h3 class="font-bold text-lg text-slate-800 mb-4 flex items-center">
+                            <i class="fas fa-laptop-house text-purple-500 mr-2"></i> รูปแบบการเรียน (Hybrid)
+                        </h3>
+                         <div class="chart-container" style="height: 200px;">
+                            <canvas id="formatChart"></canvas>
+                        </div>
+                        <div class="mt-4 text-center">
+                             <span id="format-text" class="text-sm font-medium text-slate-700 bg-slate-100 px-3 py-1 rounded-full"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Curriculum Timeline (8 cols) -->
+                <div class="lg:col-span-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 h-full">
+                        <div class="flex justify-between items-end mb-8">
+                            <div>
+                                <h3 id="course-title" class="text-2xl font-bold text-slate-900 leading-snug">
+                                    Loading...
+                                </h3>
+                                <p id="course-eng-title" class="text-sm text-slate-500 font-medium mt-1">Loading...</p>
+                            </div>
+                            <div class="text-right hidden sm:block">
+                                <span class="block text-sm text-slate-400">ระยะเวลา</span>
+                                <span id="course-duration" class="text-xl font-bold text-orange-600">-- ชั่วโมง</span>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Container -->
+                        <div class="relative pl-4">
+                            <!-- Vertical Line -->
+                            <div class="timeline-line"></div>
+                            
+                            <!-- Timeline Items -->
+                            <div id="timeline-container" class="space-y-8">
+                                <!-- JS Populated -->
+                            </div>
+                        </div>
+                        
+                        <!-- Expected Outcome Box -->
+                        <div class="mt-10 bg-orange-50 rounded-xl p-6 border border-orange-100">
+                            <h4 class="font-bold text-orange-800 mb-2"><i class="fas fa-flag-checkered mr-2"></i>ผลลัพธ์ที่คาดหวัง</h4>
+                            <p id="course-outcome" class="text-slate-700 text-sm leading-relaxed">
+                                <!-- JS Populated -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Academic Partners Section -->
+    <section id="lecturers" class="bg-slate-50 border-t border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">เครือข่ายความร่วมมือทางวิชาการ</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    หลักสูตรได้รับการออกแบบและถ่ายทอดโดยคณาจารย์ผู้เชี่ยวชาญจากสถาบันชั้นนำ เพื่อรับรองคุณภาพและความเป็นเลิศทางวิชาการ
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- University 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 text-center hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full mx-auto flex items-center justify-center mb-4 text-yellow-700">
+                        <i class="fas fa-university fa-2x"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800">ม.อุบลราชธานี</h3>
+                    <p class="text-xs text-slate-500 mt-2">ศ.ดร.ระพีพันธ์ ปิตาคะโส</p>
+                    <p class="text-xs text-orange-600 mt-1 font-medium">AI & Industrial Optimization</p>
+                </div>
+
+                <!-- University 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 text-center hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-red-100 rounded-full mx-auto flex items-center justify-center mb-4 text-red-700">
+                        <i class="fas fa-university fa-2x"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800">ม.ขอนแก่น</h3>
+                    <p class="text-xs text-slate-500 mt-2">คณะวิศวกรรมศาสตร์</p>
+                    <p class="text-xs text-orange-600 mt-1 font-medium">Automation & Robotics</p>
+                </div>
+
+                <!-- University 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 text-center hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full mx-auto flex items-center justify-center mb-4 text-purple-700">
+                        <i class="fas fa-university fa-2x"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800">ม.เชียงใหม่</h3>
+                    <p class="text-xs text-slate-500 mt-2">วิทยาลัยศิลปะ สื่อ และเทคโนโลยี</p>
+                    <p class="text-xs text-orange-600 mt-1 font-medium">Digital Transformation</p>
+                </div>
+
+                <!-- University 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 text-center hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-green-100 rounded-full mx-auto flex items-center justify-center mb-4 text-green-700">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800">NIDA</h3>
+                    <p class="text-xs text-slate-500 mt-2">รศ.พ.ต.ต.ดร.ดนุวศิน เจริญ</p>
+                    <p class="text-xs text-orange-600 mt-1 font-medium">Design Thinking & Innovation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget & ROI Section -->
+    <section id="budget" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white overflow-hidden relative">
+            <!-- Decorative circle -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-slate-800 rounded-full opacity-50"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 relative z-10">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">งบประมาณและความคุ้มค่า (ROI)</h2>
+                    <p class="text-slate-300 mb-8 leading-relaxed">
+                        การลงทุนในทรัพยากรมนุษย์ครั้งนี้ มุ่งเน้นการใช้อุปกรณ์และซอฟต์แวร์ระดับโลก เพื่อให้เกิดผลลัพธ์ที่จับต้องได้ งบประมาณรวมทั้งสิ้น 43,000,000 บาท รองรับผู้เข้าอบรม 2,000 คน (1,000 คนต่อหลักสูตร)
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+                            <div>
+                                <h4 class="font-bold text-lg text-orange-400">หลักสูตร Automation</h4>
+                                <p class="text-xs text-slate-400">งบประมาณต่อหัว</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-2xl font-bold">25,000</span> <span class="text-sm">บาท</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+                            <div>
+                                <h4 class="font-bold text-lg text-blue-400">หลักสูตร Innovation</h4>
+                                <p class="text-xs text-slate-400">งบประมาณต่อหัว</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-2xl font-bold">18,000</span> <span class="text-sm">บาท</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="mt-8 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-lg w-full sm:w-auto">
+                        <i class="fas fa-file-download mr-2"></i> ดาวน์โหลดรายละเอียดโครงการฉบับเต็ม
+                    </button>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10">
+                    <h3 class="text-lg font-bold mb-4 text-center">เปรียบเทียบงบประมาณโครงการ (ล้านบาท)</h3>
+                    <!-- Budget Chart Container -->
+                    <div class="chart-container text-slate-900">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h4 class="font-bold text-slate-800 text-lg mb-2">หจก. กุลรวี (Kunrawee Ltd., Part.)</h4>
+            <p class="text-slate-500 text-sm mb-6">ผู้ให้บริการฝึกอบรมทักษะเทคโนโลยีและนวัตกรรมเพื่ออุตสาหกรรมไทย</p>
+            <div class="flex justify-center space-x-6 text-slate-400">
+                <a href="#" class="hover:text-orange-600"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="hover:text-orange-600"><i class="fab fa-linkedin fa-lg"></i></a>
+                <a href="#" class="hover:text-orange-600"><i class="fas fa-envelope fa-lg"></i></a>
+            </div>
+            <p class="text-xs text-slate-400 mt-8">© 2026 SME Training Tech. Designed for BOI Stem Plus Submission.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data Source ---
+        const courseData = {
+            automation: {
+                title: "ระบบอัตโนมัติขั้นสูงและการประยุกต์ใช้หุ่นยนต์",
+                engTitle: "Advanced Industrial Automation & Robotics for Smart Factory",
+                duration: "30",
+                objectives: [
+                    "เข้าใจโครงสร้างและองค์ประกอบระบบ Automation (Industry 4.0)",
+                    "พัฒนาทักษะการออกแบบและควบคุม PLC, HMI และแขนกล",
+                    "ยกระดับ Productivity และลดความผิดพลาด (Defect)"
+                ],
+                timeline: [
+                    { day: "วันที่ 1", title: "Modern Automation Foundation", desc: "Online: หลักการ Industry 4.0, ระบบเซนเซอร์, Actuators" },
+                    { day: "วันที่ 2", title: "PLC & HMI Programming", desc: "Hybrid: เขียนโปรแกรมควบคุมลำดับงาน, ออกแบบหน้าจอ Monitor" },
+                    { day: "วันที่ 3", title: "Industrial Robotics Integration", desc: "On-site: สั่งงานแขนกลหุ่นยนต์, ทำงานร่วมกับสายพาน" },
+                    { day: "วันที่ 4", title: "IoT & Data Communication", desc: "Online: เชื่อมต่อข้อมูลสู่ Cloud, รับส่งผ่าน Protocol อุตสาหกรรม" },
+                    { day: "วันที่ 5", title: "System Integration & Maintenance", desc: "On-site: การรวมระบบและบำรุงรักษาเชิงป้องกัน (PM)" }
+                ],
+                format: { online: 40, onsite: 60 },
+                target: { industry: 500, students: 500 },
+                outcome: "ผู้เข้าอบรมออกแบบระบบควบคุมได้เอง 100% และองค์กรลด Defect ได้อย่างน้อย 15% จากการนำระบบอัตโนมัติไปใช้",
+                color: "#ea580c" // Orange
+            },
+            innovation: {
+                title: "การขับเคลื่อนนวัตกรรมด้วย Design Thinking & Data",
+                engTitle: "Driving Innovation through Design Thinking & Industrial Data Analytics",
+                duration: "24",
+                objectives: [
+                    "ประยุกต์ใช้ Design Thinking แก้ปัญหาคอขวดในโรงงาน",
+                    "สร้างทักษะ Data Analytics เพื่อการตัดสินใจที่แม่นยำ",
+                    "เปลี่ยนผ่านองค์กรสู่ระบบดิจิทัล (Digital Transformation)"
+                ],
+                timeline: [
+                    { day: "วันที่ 1", title: "Design Thinking for Productivity", desc: "Online: Empathize & Define ระบุปัญหาจริง" },
+                    { day: "วันที่ 2", title: "Ideation & Prototyping", desc: "Online: ระดมสมองสร้างโซลูชัน, สร้างแบบจำลองกระบวนการ" },
+                    { day: "วันที่ 3", title: "Data-Driven Manufacturing", desc: "Online: เก็บข้อมูล, Data Cleaning, สร้าง Dashboard" },
+                    { day: "วันที่ 4", title: "Strategic Implementation & ROI", desc: "On-site: วางแผน Roadmap, คำนวณความคุ้มค่า, นำเสนอ" }
+                ],
+                format: { online: 50, onsite: 50 },
+                target: { industry: 500, students: 500 },
+                outcome: "เกิดโครงการต้นแบบ (Prototype) อย่างน้อย 100 โครงการ และ Dashboard วิเคราะห์ข้อมูลที่ใช้งานได้จริง",
+                color: "#2563eb" // Blue
+            }
+        };
+
+        // --- State ---
+        let currentChartInstance = null;
+        let formatChartInstance = null;
+        let budgetChartInstance = null;
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            switchCourse('automation'); // Load default
+            initBudgetChart();
+        });
+
+        // --- Functions ---
+        function switchCourse(courseId) {
+            const data = courseData[courseId];
+            
+            // 1. Update Tabs UI
+            document.querySelectorAll('button[id^="tab-"]').forEach(btn => {
+                btn.className = "tab-inactive px-6 py-4 text-lg font-medium whitespace-nowrap focus:outline-none transition-colors duration-200";
+            });
+            document.getElementById(`tab-${courseId}`).className = "tab-active px-6 py-4 text-lg font-medium whitespace-nowrap focus:outline-none transition-colors duration-200";
+
+            // 2. Update Text Content with Animation
+            const container = document.getElementById('course-content');
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // Trigger reflow
+            container.classList.add('fade-in');
+
+            document.getElementById('course-title').innerText = data.title;
+            document.getElementById('course-eng-title').innerText = data.engTitle;
+            document.getElementById('course-duration').innerText = `${data.duration} ชั่วโมง`;
+            document.getElementById('course-outcome').innerText = data.outcome;
+            document.getElementById('format-text').innerText = `Online ${data.format.online}% / On-site ${data.format.onsite}%`;
+
+            // Objectives List
+            const objList = document.getElementById('objective-list');
+            objList.innerHTML = '';
+            data.objectives.forEach(obj => {
+                const li = document.createElement('li');
+                li.className = "flex items-start";
+                li.innerHTML = `<i class="fas fa-check text-green-500 mt-1 mr-2 text-xs"></i> <span>${obj}</span>`;
+                objList.appendChild(li);
+            });
+
+            // Timeline Construction
+            const tlContainer = document.getElementById('timeline-container');
+            tlContainer.innerHTML = '';
+            data.timeline.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = "relative flex items-start group";
+                
+                // Dot
+                const dot = document.createElement('div');
+                dot.className = `absolute left-0 w-12 h-12 rounded-full border-4 border-white shadow-sm flex items-center justify-center font-bold text-sm z-10 transition-transform group-hover:scale-110 ${courseId === 'automation' ? 'bg-orange-100 text-orange-600' : 'bg-blue-100 text-blue-600'}`;
+                dot.innerHTML = (index + 1);
+                
+                // Content
+                const content = document.createElement('div');
+                content.className = "ml-16 bg-slate-50 p-4 rounded-lg w-full border border-stone-200 group-hover:border-orange-200 transition-colors";
+                content.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                        <span class="text-xs font-semibold uppercase tracking-wider ${courseId === 'automation' ? 'text-orange-600' : 'text-blue-600'}">${item.day}</span>
+                        <span class="text-xs text-slate-400 bg-white px-2 py-0.5 rounded border border-stone-100">${item.desc.split(':')[0]}</span>
+                    </div>
+                    <h5 class="font-bold text-slate-800 mb-1">${item.title}</h5>
+                    <p class="text-sm text-slate-600">${item.desc.split(':')[1] || ''}</p>
+                `;
+
+                div.appendChild(dot);
+                div.appendChild(content);
+                tlContainer.appendChild(div);
+            });
+
+            // 3. Update Charts
+            updateCharts(data);
+        }
+
+        function updateCharts(data) {
+            // Target Chart (Static 50/50 for both but re-rendering ensures animation)
+            const ctxTarget = document.getElementById('targetChart').getContext('2d');
+            if (currentChartInstance) currentChartInstance.destroy();
+            
+            currentChartInstance = new Chart(ctxTarget, {
+                type: 'doughnut',
+                data: {
+                    labels: ['บุคลากรองค์กร', 'นักศึกษา/บัณฑิต'],
+                    datasets: [{
+                        data: [data.target.industry, data.target.students],
+                        backgroundColor: ['#1e293b', '#cbd5e1'], // Slate 800, Slate 300
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Format Chart (Dynamic)
+            const ctxFormat = document.getElementById('formatChart').getContext('2d');
+            if (formatChartInstance) formatChartInstance.destroy();
+
+            formatChartInstance = new Chart(ctxFormat, {
+                type: 'pie',
+                data: {
+                    labels: ['Online', 'On-site'],
+                    datasets: [{
+                        data: [data.format.online, data.format.onsite],
+                        backgroundColor: ['#3b82f6', '#f97316'], // Blue, Orange
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+        }
+
+        function initBudgetChart() {
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            
+            budgetChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Automation (25MB)', 'Innovation (18MB)'],
+                    datasets: [{
+                        label: 'งบประมาณ (ล้านบาท)',
+                        data: [25, 18],
+                        backgroundColor: ['#f97316', '#3b82f6'],
+                        borderRadius: 8,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' ล้านบาท';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#ffffff' },
+                            grid: { color: 'rgba(255,255,255,0.1)' }
+                        },
+                        x: {
+                            ticks: { color: '#ffffff' },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+    </script>
+    
+    <!-- Chosen Palette: Warm Neutrals (Stone/Slate) with Orange/Blue Accents for Engineering/Tech feel -->
+    <!-- Application Structure Plan:
+         1. Hero: Immediate Value Prop & Aggregate Stats (Budget, Pax, Goals) for decision makers.
+         2. Course Explorer (Tabs): Allows deep dive into specific syllabuses without cluttering the page.
+         3. Timeline Visualization: Transforms list data into a visual journey.
+         4. Budget & Lecturers: Separated sections to build trust (University logos) and justify cost (ROI).
+         This structure supports the "Proposal" nature, moving from "Why" -> "What" -> "How much" -> "Who".
+    -->
+    <!-- Visualization & Content Choices:
+         - Metrics Cards: Instant summary of key KPIs (250% Tax, -15% Defect).
+         - Interactive Tabs: Toggle between complex datasets (Course 1 vs 2).
+         - Vertical Timeline: Best for showing the 5-day flow clearly on all screens.
+         - Charts: Donut/Pie for distribution, Bar for budget comparison.
+         - NO SVG tags used directly (FontAwesome used).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</body>
+</html>
